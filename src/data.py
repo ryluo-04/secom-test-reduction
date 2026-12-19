@@ -14,8 +14,8 @@ def load_secom(data_dir=DEFAULT_DATA_DIR):
     t: Series of datetime, one timestamp per run.
     """
     data_dir = Path(data_dir)
-    # TODO 1: read secom.data into X
-    # TODO 2: read secom_labels.data
-    # TODO 3: build y from the label column
-    # TODO 4: build t from the timestamp column
-    raise NotImplementedError
+    X = pd.read_csv(data_dir / "secom.data", sep=r"\s+", header=None)
+    labels = pd.read_csv(data_dir / "secom_labels.data", sep=r"\s+", header=None)
+    y = (labels[0] == 1).astype(int)
+    t = pd.to_datetime(labels[1], dayfirst=True)
+    return X, y, t
