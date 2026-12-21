@@ -1,0 +1,4 @@
+model,measurements,threshold,pr_auc,escape,overkill,escape_count
+full,272,0.0102,0.0797,0.7917,0.1848,missed 19 of 24 fails
+top_k,5,0.5313,0.0631,1.0,0.0136,missed 24 of 24 fails
+all_pass,0,0.5,0.0612,1.0,0.0,missed 24 of 24 fails
