@@ -6,7 +6,7 @@ In cross-validation, 5 measurements did about as well as the full model. On late
 
 ## Problem
 
-Every measurement on a production line costs time. If a few of them carry most of the information about which runs fail, the rest could be skipped. This project looks for the smallest number of measurements, k, that keeps a failure model close to one that uses every usable measurement.
+Every measurement in a fab takes time. If a few of them carry most of the information about which runs fail, the rest could be skipped. This project looks for the smallest number of measurements, k, that keeps a failure model close to one that uses every usable measurement.
 
 Two kinds of error matter:
 
@@ -26,7 +26,7 @@ Runs are sorted by time. The first 75% are for training (1,175 runs, 80 fails) a
 
 ## Method in 5 steps
 
-1. Clean the data. Drop measurements that are constant or more than 50% missing, fill gaps with the median, drop one of each pair with a correlation above 0.95, and scale the rest.
+1. Clean the data. Drop measurements that are constant or more than 50% missing, fill gaps with the median, drop any measurement with a correlation above 0.95 to an earlier one, and scale the rest.
 2. Rank the measurements by the size of their coefficients in an L1 logistic regression, and keep the top k.
 3. Compare k = 5, 10, 20, 40, 80, 150, and all with 5-fold cross-validation on the training runs. Steps 1 and 2 refit inside every fold, so the validation runs never affect the cleaning or the ranking.
 4. Lock the choices. k is the smallest value whose mean PR AUC is no more than 1 standard deviation below the full model's. Each model's cutoff is the one that gives a cross-validated escape rate closest to 50% without going above it.
@@ -64,11 +64,11 @@ At the locked cutoffs, both models had a 50% escape rate in cross-validation. Th
 | Top 5 | 5 | 0.063 | 100% | 1.4% | 24 of 24 |
 | All-pass | 0 | 0.061 | 100% | 0% | 24 of 24 |
 
-Neither model is useful on the later runs. The top-5 model's PR AUC is almost the same as calling everything a pass, so a different cutoff would not have rescued it.
+Neither model is useful on the later runs. The top-5 model's PR AUC is almost the same as calling everything a pass, so a lower cutoff would catch more fails mainly by flagging more good runs.
 
 The five final measurements are 56, 59, 67, 205, and 251. These are column numbers in `secom.data`, starting from 0. SECOM doesn't say what they measure.
 
-The fails looked different in the later period. In training, failing runs read 0.68 standard deviations above average on measurement 59. In the test period they read 0.46 below, about the same as the passing runs (0.44 below). This comparison was made after the final test and changed nothing in the models.
+The fails looked different in the later period. In training, failing runs averaged 0.68 standard deviations above the training mean on measurement 59. In the test period they averaged 0.46 below, about the same as the passing runs (0.44 below). This comparison was made after the final test and changed nothing in the models.
 
 ## Limitations
 

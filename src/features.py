@@ -42,6 +42,8 @@ class TopK(BaseEstimator, TransformerMixin):
         self.k = k
 
     def fit(self, X, y):
+        if self.k < 1:
+            raise ValueError(f"k must be at least 1, got {self.k}")
         # l1_ratio=1 is the L1 penalty; scikit-learn 1.10 removed penalty="l1"
         l1 = LogisticRegression(l1_ratio=1, solver="liblinear",
                                 class_weight="balanced", max_iter=5000,

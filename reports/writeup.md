@@ -2,7 +2,7 @@
 
 ## Problem
 
-Measurements cost time on a production line. I looked for the fewest measurements that still flag failing runs about as well as a model that uses all of them. Escape rate is the share of fails called a pass. Overkill rate is the share of passes called a fail.
+Measurements take time in a fab. I looked for the fewest measurements that still flag failing runs about as well as a model that uses all of them. Escape rate is the share of fails called a pass. Overkill rate is the share of passes called a fail.
 
 ## Data
 
